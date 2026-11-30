@@ -1,7 +1,4 @@
-console.log(playRound());
-
-const HUMAN_SCORE = 0;
-const COMPUTER_SCORE = 0;
+playGame();
 
 function getComputerChoice() {
   let randomInt = Math.floor(Math.random() * 3);
@@ -23,13 +20,26 @@ function getHumanChoice() {
 function gameWinner(humanChoice, computerChoice) {
   if (humanChoice == computerChoice) {
     alert("WHA WHA its a tie");
+    return 0;
   } else if (humanChoice == "rock" && computerChoice == "scissors") {
-    alert("CONGRATS! you won");
+    alert(
+      `CONGRATS! you won this round ${humanChoice} beats ${computerChoice}`,
+    );
+    return 2;
   } else if (humanChoice == "scissors" && computerChoice == "paper") {
-    alert("CONGRATS! you won");
+    alert(
+      `CONGRATS! you won this round ${humanChoice} beats ${computerChoice}`,
+    );
+    return 2;
   } else if (humanChoice == "paper" && computerChoice == "rock") {
-    alert("CONGRATS! you won");
-  } else alert(`SORRY! You lost! ${computerChoice} beats ${humanChoice}`);
+    alert(
+      `CONGRATS! you won this round ${humanChoice} beats ${computerChoice}`,
+    );
+    return 2;
+  } else {
+    alert(`SORRY! You lost this round! ${computerChoice} beats ${humanChoice}`);
+    return 1;
+  }
 }
 
 function playRound() {
@@ -37,5 +47,27 @@ function playRound() {
   let computerChoice = getComputerChoice();
   console.log([humanChoice, computerChoice]);
 
-  gameWinner(humanChoice, computerChoice);
+  return gameWinner(humanChoice, computerChoice);
+}
+
+function playGame() {
+  let round = 1;
+  let HUMAN_SCORE = 0;
+  let COMPUTER_SCORE = 0;
+
+  while (round <= 5) {
+    console.log(`this is round ${round}`);
+    let gameOutcome = playRound();
+
+    if (gameOutcome == 0) {
+      COMPUTER_SCORE++;
+    } else if (gameOutcome == 2) {
+      HUMAN_SCORE++;
+    }
+
+    round++;
+  }
+
+  if (HUMAN_SCORE > COMPUTER_SCORE) alert("YOU BEAT THE COMPUTER");
+  else alert("BOO! THE COMPUTER GAVE YOU BTA");
 }
